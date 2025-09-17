@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yousef Mahmoud — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --text:#0b1220;
+      --muted:#6b7280;
+      --accent:#0ea5a0;
+      --glass: rgba(11,18,32,0.04);
+      --max-w:1100px;
+    }
+    [data-theme='dark']{
+      --bg:#071024;
+      --card:rgba(255,255,255,0.03);
+      --text:#e6eef6;
+      --muted:#94a3b8;
+      --accent:#06b6d4;
+      --glass: rgba(255,255,255,0.03);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: 'Cairo', sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+    }
+    .container{max-width:var(--max-w);margin:30px auto;padding:24px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:60px;height:60px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:900;color:#02122a}
+    nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px}
+    nav a:hover{color:var(--accent);background:var(--glass)}
+    .cta{background:linear-gradient(90deg,var(--accent),#7c3aed);padding:8px 14px;border-radius:10px;color:#02122a;text-decoration:none;font-weight:700}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;margin-top:18px}
+    .card{background:var(--card);padding:28px;border-radius:14px;box-shadow:0 8px 30px rgba(2,6,23,0.06);backdrop-filter:blur(6px)}
+    h1{margin:0;font-size:30px}
+    .subtitle{color:var(--muted);margin-top:8px}
+    .buttons{margin-top:16px;display:flex;gap:12px}
+
+    .profile{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px;gap:12px}
+    .avatar{width:160px;height:160px;border-radius:18px;background:linear-gradient(135deg,#0ea5a0,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:#02122a}
+    .meta small{color:var(--muted)}
+
+    /* Sections layout */
+    section{margin-top:18px}
+    .columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+    /* Skills */
+    .skills-list{display:grid;gap:10px}
+    .skill-item{display:flex;flex-direction:column;gap:6px}
+    .skill-name{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+    .progress{height:10px;background:linear-gradient(90deg, rgba(0,0,0,0.06), rgba(0,0,0,0.02));border-radius:999px;overflow:hidden}
+    .progress > span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#7c3aed);width:0%;transition:width 900ms cubic-bezier(.2,.9,.2,1)}
+
+    /* Projects */
+    .portfolio-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .filter-btn{padding:8px 12px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:transparent;cursor:pointer}
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .project-card{padding:14px;border-radius:10px;border:1px solid rgba(0,0,0,0.04);background:transparent}
+    .project-meta{font-size:13px;color:var(--muted)}
+
+    /* Footer */
+    .footer{margin-top:22px;text-align:center;color:var(--muted);font-size:14px;padding:18px}
+    .clock{font-weight:700;color:var(--accent)}
+
+    /* Back to top */
+    #backToTop{position:fixed;right:18px;bottom:18px;padding:10px 12px;border-radius:10px;display:none;background:var(--card);box-shadow:0 8px 20px rgba(2,6,23,0.12);cursor:pointer}
+
+    /* Simple reveal animation */
+    .reveal{opacity:0;transform:translateY(18px);transition:all 600ms ease-out}
+    .reveal.show{opacity:1;transform:none}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .projects-grid{grid-template-columns:1fr}
+      .columns{grid-template-columns:1fr}
+      nav ul{display:none}
+    }
+
+    @media (max-width:480px){
+      .logo{width:48px;height:48px;font-size:18px}
+      h1{font-size:22px}
+    }
+
+    /* Minimal form styles */
+    input,textarea,button{font-family:inherit}
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:transparent}
+    button{border:none}
+
+  </style>
+</head>
+<body data-theme="light">
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img src="images/c:\Users\Administrator\Downloads\tn.jpeg" style="width:60px;height:60px;border-radius:50%;">
+</div>
+        <div>
+          <div style="font-weight:700">Yousef Mahmoud</div>
+          <div style="color:var(--muted);font-size:13px">Data Scientist </div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <button id="themeToggle" class="filter-btn" title="night mood">nightmood</button>
+        <a class="cta" href="#contact">Contact Me</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="card reveal" id="heroCard">
+          <h1 id="typed"></h1>
+          <p class="subtitle">I build reliable, maintainable software and web experiences. Focused on Python, AI, and front-end development.</p>
+          <div class="buttons">
+            <a class="btn filter-btn" href="#portfolio">View Portfolio</a>
+            <a class="btn filter-btn" href="/c:\Users\Administrator\Downloads\Sebastian Bennett (3).pdf" target="_blank">Download CV</a>
+          </div>
+
+          <section id="about" style="margin-top:18px">
+            <h3>About Me</h3>
+            <p>I graduated from Elsewedy Technical Academy with practical training at the Swedish Technical Academy. I have experience in Python, web development, AI, and data analysis. Passionate about building practical applications and learning continuously.</p>
+          </section>
+
+          <section id="education" style="margin-top:18px">
+            <h3>Education</h3>
+            <ul>
+              <li><strong>Diploma in Programming</strong> — Elsewedy Technical Academy (2022 - 2025)</li>
+              <li><strong>Diploma in Artificial Intelligence (Ongoing)</strong> — Elsewedy Technical Academy (2025 - )</li>
+              <li><strong>Pearson International Curriculum (BTEC)</strong> — Elsewedy Technical Academy (2022 - 2025)</li>
+            </ul>
+          </section>
+
+        </div>
+
+        <aside class="card profile reveal" id="sideCard">
+          <div class="avatar">Y</div>
+          <div style="font-weight:700">Yousef Mahmoud</div>
+          <div class="meta"><small>Junior Software Developer — Cairo, Egypt</small></div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <a href="#experience" class="filter-btn">Experience</a>
+            <a href="#portfolio" class="filter-btn">Portfolio</a>
+          </div>
+
+          <div style="width:100%;margin-top:12px;text-align:right;font-size:14px;color:var(--muted)">
+            <div><strong>Email:</strong> <a href="mailto:youefowner@gmail.com">youefowner@gmail.com</a></div>
+            <div><strong>Phone:</strong> +20 117063380</div>
+            <div style="margin-top:8px;color:var(--muted)"><strong>Languages:</strong> Arabic, English</div>
+          </div>
+        </aside>
+      </div>
+
+      <section id="experience" class="reveal">
+        <h2>Work Experience</h2>
+        <div class="columns">
+          <div>
+            <h4>Junior Data Scientist — 2024-2025</h4>
+            <p class="project-meta">Learned Python for data analysis and AI. Built models and prepared reports supporting decision-making.</p>
+
+            <h4 style="margin-top:12px">Programming Trainee — 2023-2024</h4>
+            <p class="project-meta">Built and tested small web apps using HTML, CSS, and JavaScript. Debugged and optimized applications.</p>
+
+            <h4 style="margin-top:12px">Student Developer — 2022-2023</h4>
+            <p class="project-meta">Hands-on training in Java, Oracle ERP, SQL and created automation scripts and small apps.</p>
+          </div>
+
+          <div>
+            <h3>Expertise</h3>
+            <ul>
+              <li>Programming & Software Development</li>
+              <li>Digital Marketing (basics)</li>
+              <li>Oracle APEX</li>
+              <li>Team Collaboration & Communication</li>
+              <li>Presentation & Adaptability</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio" class="reveal">
+        <h2>Portfolio</h2>
+        <div class="card">
+          <div class="portfolio-controls">
+            <button class="filter-btn" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="web">Web</button>
+            <button class="filter-btn" data-filter="ai">AI</button>
+            <button class="filter-btn" data-filter="data">Data</button>
+          </div>
+          <div class="projects-grid" id="projectsGrid">
+            <div class="project-card" data-type="web">
+              <h4>Responsive E-commerce UI</h4>
+              <div class="project-meta">HTML, CSS, JavaScript — Landing & product pages</div>
+            </div>
+            <div class="project-card" data-type="ai">
+              <h4>AI-based Recommendation Prototype</h4>
+              <div class="project-meta">Python, scikit-learn — Simple recommender model</div>
+            </div>
+            <div class="project-card" data-type="data">
+              <h4>Attendance Management System</h4>
+              <div class="project-meta">HTML, SQL, Backend logic — Academic project</div>
+            </div>
+            <div class="project-card" data-type="web">
+              <h4>Landing Page for SaaS</h4>
+              <div class="project-meta">HTML, CSS — Conversion-focused design</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="reveal">
+        <h2>Skills</h2>
+        <div class="card">
+          <div class="skills-list" id="skillsList">
+            <div class="skill-item">
+              <div class="skill-name"><span>Python</span><span>75%</span></div>
+              <div class="progress" data-value="75"><span></span></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name"><span>HTML & CSS</span><span>70%</span></div>
+              <div class="progress" data-value="70"><span></span></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name"><span>Java</span><span>50%</span></div>
+              <div class="progress" data-value="50"><span></span></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name"><span>SQL & Databases</span><span>30%</span></div>
+              <div class="progress" data-value="30"><span></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="reveal">
+        <h2>Contact</h2>
+        <div class="card">
+          <form id="contactForm" class="contact-form" novalidate>
+            <input id="name" placeholder="Your Name" required />
+            <input id="email" placeholder="Your Email" type="email" required />
+            <input id="subject" placeholder="Subject" style="grid-column:1 / -1" />
+            <textarea id="message" placeholder="Message" style="grid-column:1 / -1" required></textarea>
+            <div style="grid-column:1 / -1;display:flex;gap:10px;align-items:center">
+              <button id="sendBtn" type="submit" class="cta">Send Message</button>
+              <div id="formMsg" style="color:var(--muted)"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="js-demos" class="reveal">
+        <h2>JavaScript Demos</h2>
+        <div class="card">
+          <p>Interactive examples demonstrating front-end skills.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="filter-btn" id="calcDemo">Open Simple Calculator</button>
+            <button class="filter-btn" id="clockDemo">Show Clock</button>
+          </div>
+          <div id="demoArea" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <div class="footer card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <div>© <span id="year"></span> Yousef Mahmoud — All Rights Reserved</div>
+          <div>Local time: <span class="clock" id="localClock">--:--:--</span></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <button id="backToTop" title="Back to top">↑</button>
+
+  <script>
+    // ===== Utilities
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    // ===== Typing effect (hero)
+    (function typing(){
+      const el = document.getElementById('typed');
+      const phrases = [
+        "Hello — I'm Yousef Mahmoud",
+        'Junior Software Developer',
+        'Python • JavaScript • AI',
+        'I build practical software solutions'
+      ];
+      let p = 0, i = 0, forward = true;
+      function step(){
+        const str = phrases[p];
+        el.textContent = str.slice(0, i);
+        if(forward){
+          if(i++ === str.length){ forward = false; setTimeout(step, 900); return; }
+        } else {
+          if(i-- === 0){ forward = true; p = (p+1) % phrases.length; setTimeout(step, 200); return; }
+        }
+        setTimeout(step, forward ? 80 : 40);
+      }
+      step();
+    })();
+
+    // ===== Theme toggle with localStorage
+    (function themeToggle(){
+      const btn = document.getElementById('themeToggle');
+      const root = document.documentElement;
+      const setTheme = (t) => { document.body.setAttribute('data-theme', t); localStorage.setItem('site-theme', t); }
+      const saved = localStorage.getItem('site-theme') || 'light';
+      setTheme(saved);
+      btn.addEventListener('click', ()=> setTheme(document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light'));
+    })();
+
+    // ===== Reveal on scroll
+    (function revealOnScroll(){
+      const obs = new IntersectionObserver(entries =>{
+        entries.forEach(e=>{
+          if(e.isIntersecting) e.target.classList.add('show');
+        });
+      }, {threshold:0.12});
+      $$('.reveal').forEach(el=>obs.observe(el));
+    })();
+
+    // ===== Skills progress animation
+    (function skillsProgress(){
+      $$('.progress').forEach(bar=>{
+        const val = bar.getAttribute('data-value') || 0;
+        const fill = bar.querySelector('span');
+        // animate when visible
+        const o = new IntersectionObserver(([entry])=>{
+          if(entry.isIntersecting){ fill.style.width = val + '%'; o.disconnect(); }
+        });
+        o.observe(bar);
+      });
+    })();
+
+    // ===== Portfolio filter
+    (function portfolioFilter(){
+      const buttons = $$('.portfolio-controls .filter-btn, .card .filter-btn[data-filter]');
+      $$('.portfolio-controls .filter-btn').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const f = btn.getAttribute('data-filter');
+          filterProjects(f);
+          // active style
+          $$('.portfolio-controls .filter-btn').forEach(b=>b.style.borderColor='rgba(0,0,0,0.06)');
+          btn.style.borderColor='var(--accent)';
+        });
+      });
+      function filterProjects(filter){
+        $$('#projectsGrid .project-card').forEach(card=>{
+          if(filter === 'all' || !filter) card.style.display = '';
+          else card.style.display = card.dataset.type === filter ? '' : 'none';
+        });
+      }
+      // default all
+      filterProjects('all');
+    })();
+
+    // ===== Back to top button
+    (function backToTop(){
+      const btn = document.getElementById('backToTop');
+      window.addEventListener('scroll', ()=>{
+        btn.style.display = window.scrollY > 400 ? 'block' : 'none';
+      });
+      btn.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+    })();
+
+    // ===== Local clock
+    (function localClock(){
+      const el = document.getElementById('localClock');
+      function tick(){
+        const now = new Date();
+        el.textContent = now.toLocaleTimeString();
+      }
+      tick(); setInterval(tick,1000);
+    })();
+
+    // ===== Contact form validation & fake send
+    (function contactForm(){
+      const form = document.getElementById('contactForm');
+      const msg = document.getElementById('formMsg');
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+        if(!name || !email || !message){ msg.textContent = 'Please fill all required fields.'; return; }
+        if(!/^\S+@\S+\.\S+$/.test(email)){ msg.textContent = 'Please enter a valid email.'; return; }
+        // simulate send
+        msg.textContent = 'Sending...';
+        setTimeout(()=>{ msg.textContent = 'Message sent! I will contact you soon.'; form.reset(); }, 900);
+      });
+    })();
+
+    // ===== JS Demos: Calculator & Clock in demo area
+    (function jsDemos(){
+      const demo = document.getElementById('demoArea');
+      $('#calcDemo').addEventListener('click', ()=>{
+        demo.innerHTML = `
+          <div style="max-width:320px">
+            <input id="calcDisplay" placeholder="0" readonly style="text-align:right;font-size:20px;margin-bottom:8px" />
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+              ${['7','8','9','/','4','5','6','*','1','2','3','-','0','.','=','+'].map(v=>`<button class=calc-btn data-val='${v}'>${v}</button>`).join('')}
+            </div>
+          </div>`;
+        let curr = '';
+        demo.querySelectorAll('.calc-btn').forEach(b=>b.addEventListener('click', ()=>{
+          const v = b.getAttribute('data-val');
+          if(v === '='){
+            try{ curr = String(eval(curr)); }catch{ curr = 'Error'; }
+          } else curr += v;
+          demo.querySelector('#calcDisplay').value = curr;
+        }));
+      });
+
+      $('#clockDemo').addEventListener('click', ()=>{
+        demo.innerHTML = `<div style="font-size:24px;font-weight:700" id="demoClock">--:--:--</div>`;
+        function tick(){ demo.querySelector('#demoClock').textContent = new Date().toLocaleTimeString(); }
+        tick();
+        // clear previous interval if any
+        if(window._demoClockInterval) clearInterval(window._demoClockInterval);
+        window._demoClockInterval = setInterval(tick,1000);
+      });
+    })();
+
+    // ===== Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href.startsWith('#')){
+          const el = document.querySelector(href);
+          if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); e.preventDefault(); }
+        }
+      });
+    });
+
+    // set copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+  </script>
+</body>
+</html>
